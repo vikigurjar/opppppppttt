@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OptiCare - Free Billing</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @media print { .no-print { display: none; } }
+    </style>
+</head>
+<body class="bg-gray-100 p-5">
+    <div class="max-w-4xl mx-auto bg-white p-8 shadow-lg rounded-lg">
+        <h1 class="text-3xl font-bold text-blue-600 mb-6 text-center">OptiCare Billing System</h1>
+        
+        <!-- Customer Details -->
+        <div class="grid grid-cols-2 gap-4 mb-6 no-print">
+            <input id="custName" type="text" placeholder="Customer Name" class="border p-2 rounded">
+            <input id="custPhone" type="text" placeholder="Phone Number" class="border p-2 rounded">
+        </div>
+
+        <!-- Billing Table -->
+        <table class="w-full mb-6 border-collapse border">
+            <thead>
+                <tr class="bg-gray-200">
+                    <th class="border p-2 text-left">Item Description</th>
+                    <th class="border p-2 text-right">Price</th>
+                </tr>
+            </thead>
+            <tbody id="billBody">
+                <tr>
+                    <td class="border p-2"><input type="text" placeholder="Frame/Lens Name" class="w-full border-none focus:ring-0"></td>
+                    <td class="border p-2 text-right"><input type="number" value="0" class="price-input text-right border-none focus:ring-0 w-24"></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="flex justify-between no-print mb-6">
+            <button onclick="addRow()" class="bg-green-500 text-white px-4 py-2 rounded">+ Add Row</button>
+            <div class="text-xl font-bold">Total: ₹<span id="total">0</span></div>
+        </div>
+
+        <div class="text-center no-print border-t pt-6">
+            <button onclick="window.print()" class="bg-blue-600 text-white px-8 py-3 rounded-lg font-bold">Generate & Print Bill</button>
+        </div>
+    </div>
+
+    <script>
+        function addRow() {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `<td class="border p-2"><input type="text" class="w-full border-none"></td>
+                            <td class="border p-2 text-right"><input type="number" value="0" class="price-input text-right border-none w-24"></td>`;
+            document.getElementById('billBody').appendChild(tr);
+            attachEvents();
+        }
+
+        function calculate() {
+            let total = 0;
+            document.querySelectorAll('.price-input').forEach(input => {
+                total += parseFloat(input.value || 0);
+            });
+            document.getElementById('total').innerText = total;
+        }
+
+        function attachEvents() {
+            document.querySelectorAll('.price-input').forEach(input => {
+                input.oninput = calculate;
+            });
+        }
+        attachEvents();
+    </script>
+</body>
+</html>
